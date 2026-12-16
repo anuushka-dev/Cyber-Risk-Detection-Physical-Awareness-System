@@ -1,8 +1,10 @@
-# Cyber Risk Detection & Physical Awareness System
+# Network intrusion detection with physical context
 
-An end-to-end security monitoring system that combines **network intrusion detection** with **physical surveillance context**.
+This research prototype combines network classification and optional camera-based presence signals in a local event log. It uses XGBoost, OpenCV and FastAPI. A person appearing near the time of an event does not identify who caused it.
 
-The system uses an ML-based intrusion detection pipeline alongside webcam-based human-context detection, connects both signals through a FastAPI service layer, and supports event logging and Telegram-based alerting.
+**Project history.** This repository preserves the original prototype. [SentinelFusion](https://github.com/anuushka-dev/SentinelFusion) continues the work with a paired dashboard and offline replay. See the [migration notes](https://github.com/anuushka-dev/SentinelFusion/blob/V1/docs/prototype-audit.md) for the differences.
+
+[Architecture](#architecture) · [Verification](#verification) · [Credential history](#credential-history)
 
 ## Architecture
 
