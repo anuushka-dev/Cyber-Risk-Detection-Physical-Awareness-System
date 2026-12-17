@@ -28,14 +28,14 @@ export default function SystemInfo({ health, modelInfo, events, lastRefresh }) {
             <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-400">Features</span>
-                <span className="font-semibold text-cyan-200">{modelInfo?.feature_count || 45}</span>
+                <span className="font-semibold text-cyan-200">{modelInfo?.feature_count ?? 0}</span>
               </div>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-slate-400">Classes</span>
-                <span className="font-semibold text-cyan-200">{modelInfo?.classes?.length || 14}</span>
+                <span className="font-semibold text-cyan-200">{modelInfo?.classes?.length ?? 0}</span>
               </div>
             </div>
 

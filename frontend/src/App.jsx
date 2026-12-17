@@ -13,6 +13,7 @@ import WebcamStats from "./components/WebcamStats";
 import useRealtimeData from "./hooks/useRealtimeData";
 
 import {
+  PREVIEW,
   bucketizeEvents,
   buildConfidenceSeries,
   countByLabel,
@@ -165,7 +166,7 @@ export default function App() {
   {/* webcam */}
   <div className="xl:col-span-5">
 
-    <WebcamCard />
+    {!PREVIEW && <WebcamCard />}
 
   </div>
 
@@ -242,16 +243,9 @@ export default function App() {
         {/* footer */}
         <div className="pb-4 text-center text-xs text-slate-500">
 
-          Polling every 500ms • Backend:
-
-          {" "}
-
-          {import.meta.env.VITE_API_BASE
-            || "http://127.0.0.1:8000"}
-
-          {" "}
-
-          • Sound alert on non-BENIGN events
+          {PREVIEW
+            ? "Dashboard preview only. Live monitoring and alerts are off."
+            : `Polling every 400ms • Backend: ${import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000"}`}
 
         </div>
 

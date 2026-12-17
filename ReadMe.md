@@ -6,6 +6,18 @@ This research prototype combines network classification and optional camera-base
 
 [Architecture](#architecture) · [Verification](#verification) · [Credential history](#credential-history)
 
+## Run in GitHub Codespaces
+
+[Open Offline dashboard in Codespaces](https://codespaces.new/anuushka-dev/Cyber-Risk-Detection-Physical-Awareness-System). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+When the server is ready, open **Ports → 5173 → Open in Browser**. Check for **Offline preview** in the header. The empty dashboard shows the layout with the API offline and model unloaded. No live data is collected, no camera is accessed and no alerts are sent. See [requirements](#requirements) for the local model and monitoring setup.
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## Architecture
 
 ```text

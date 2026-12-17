@@ -1,3 +1,4 @@
+import { PREVIEW } from "../utils/helpers";
 import React from "react";
 import { Activity, Bell, Pause, Play, RefreshCw, ShieldCheck, Volume2, VolumeX, Wifi } from "lucide-react";
 
@@ -26,7 +27,7 @@ export default function Header({
               AI IDS Dashboard
             </h1>
             <p className="mt-1 text-sm text-slate-400">
-              Real-time intrusion detection with live threat visualization.
+              {PREVIEW ? "Offline preview · No live events, camera or model" : "Real-time intrusion detection with live threat visualization."}
             </p>
           </div>
         </div>
@@ -56,13 +57,14 @@ export default function Header({
 
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200">
             <Bell className="h-3.5 w-3.5 text-amber-300" />
-            Features: {modelInfo?.feature_count || 45}
+            Features: {modelInfo?.feature_count ?? 0}
           </span>
 
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200">
             Uptime: {Number(health?.uptime_seconds || 0)}s
           </span>
 
+          {!PREVIEW && (<>
           <button
             onClick={onToggleRunning}
             className="inline-flex items-center gap-2 rounded-full bg-slate-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700"
@@ -119,6 +121,7 @@ className="rounded-full bg-red-600/20 px-3 py-1 text-xs ring-1 ring-red-600/40"
 >
 Critical
 </button>
+          </>)}
         </div>
       </div>
     </div>

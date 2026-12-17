@@ -1,3 +1,4 @@
+export const PREVIEW = import.meta.env.VITE_PREVIEW === "true";
 export const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
 export const POLL_MS = 400;
 export const MAX_FEED = 120;

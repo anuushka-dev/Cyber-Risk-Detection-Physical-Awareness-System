@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   API_BASE,
+  PREVIEW,
   MAX_FEED,
   POLL_MS,
   normalizeEvent,
@@ -26,7 +27,7 @@ export default function useRealtimeData() {
     last_update: 0,
     image: null,
   });
-  const [running, setRunning] = useState(true);
+  const [running, setRunning] = useState(!PREVIEW);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [lastRefresh, setLastRefresh] = useState(new Date());
 
@@ -97,6 +98,7 @@ export default function useRealtimeData() {
   }, [soundEnabled, humanContext]);
 
   const refresh = useCallback(async () => {
+    if (PREVIEW) return;
     const controller = new AbortController();
     try {
       await Promise.all([
